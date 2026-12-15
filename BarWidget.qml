@@ -177,7 +177,10 @@ BarWidget {
 
   function toggleSpecial() {
     if (!root.bar) return
-    root.bar.run("hyprctl dispatch togglespecialworkspace")
+    var name = root.specialWs && root.specialWs.name
+      ? root.specialWs.name.replace(/^special:/, "") : ""
+    if (!name || /[^A-Za-z0-9_-]/.test(name)) name = "scratchpad"
+    root.bar.run("hyprctl dispatch " + Util.shellQuote('hl.dsp.workspace.toggle_special("' + name + '")'))
   }
 
   function iconSourceFor(iconName) {
